@@ -1,4 +1,4 @@
-# Lab 04 — Weather Agent with Remote MCP Server
+# Lab 05 — Weather Agent with Remote MCP Server
 
 A weather agent built with Google ADK that connects to an MCP server via Streamable HTTP transport.
 

@@ -18,23 +18,38 @@ day26-mcp/
 │   ├── weather_server.py
 │   └── weather_client.py
 │
-└── 03-production/           ← Bước 3: Auth, Tool Registry, Versioning
-    ├── README.md
-    ├── auth_server.py
-    ├── auth_client.py
-    ├── registry.json
-    ├── registry_client.py
-    ├── versioned_server.py
-    └── versioned_client.py
+├── 03-production/           ← Bước 3: Auth, Tool Registry, Versioning
+│   ├── README.md
+│   ├── auth_server.py
+│   ├── auth_client.py
+│   ├── registry.json
+│   ├── registry_client.py
+│   ├── versioned_server.py
+│   └── versioned_client.py
 │
-└── 04-lab/                  ← Bước 4: Agent Google ADK + MCP server thật (WeatherAPI)
-    ├── README.md
-    ├── mcp-server/          ← FastMCP server (Streamable HTTP, Dockerfile cho Cloud Run)
-    └── mcp-client/          ← ADK agent dùng McpToolset
+├── 04-platform/             ← Bước 4 (nâng cao): AI Gateway, A2A & Agent Runtime
+│   ├── README.md
+│   ├── 4a-ai-gateway/       ← mini gateway: fallback, virtual key, budget
+│   ├── 4b-mcp-gateway/      ← MCP gateway lọc tool theo team, admission gate theo hash
+│   ├── 4c-oauth-audience/   ← MCP server là OAuth resource server, chống pass-through token
+│   ├── 4d-a2a/              ← A2A server + client (a2a-sdk 1.x), task INPUT_REQUIRED
+│   ├── 4e-durable-runtime/  ← idempotency key, bẫy LangGraph interrupt
+│   └── 4f-multi-tenant/     ← handle ≠ auth, noisy neighbour
+│
+├── 05-lab/                  ← Bước 5: Agent Google ADK + MCP server thật (WeatherAPI)
+│   ├── README.md
+│   ├── mcp-server/          ← FastMCP server (Streamable HTTP, Dockerfile cho Cloud Run)
+│   └── mcp-client/          ← ADK agent dùng McpToolset
+│
+└── assignments/             ← Bài tập A2A & Agent Runtime (code khởi đầu + test tự chấm)
+    ├── README.md            ← đề bài, cách chấm, thang điểm
+    ├── a2a/                 ← A1 Agent Card · A2 task nhiều lượt · A3 router
+    ├── agent-runtime/       ← R1 durable journal · R2 idempotency ledger · R3 LangGraph duyệt
+    └── capstone/            ← bài tổng hợp: agent A2A sống qua restart
 ```
 
-> Bước 01–03 dùng **MCP Python SDK v2** (`mcp>=2.0`, xem `requirements.txt`).
-> Lab 04 có môi trường riêng (`uv sync` trong từng thư mục).
+> Bước 01–04 dùng **MCP Python SDK v2** (`mcp>=2.0`, xem `requirements.txt`).
+> Lab 05 có môi trường riêng (`uv sync` trong từng thư mục).
 
 ## Quick start
 
@@ -56,7 +71,16 @@ python auth_client.py              # terminal 2
 
 # Production — Tool Registry
 cd 03-production && python registry_client.py
+
+# Nền tảng agent (nâng cao) — không cần API key
+pip install -r 04-platform/requirements.txt
+cd 04-platform/4c-oauth-audience && python audience_demo.py
 ```
+
+> Bước 04 xem hướng dẫn chạy từng demo trong [`04-platform/README.md`](04-platform/README.md).
+>
+> **Bài tập** A2A & Agent Runtime: [`assignments/README.md`](assignments/README.md) —
+> `pip install -r assignments/requirements.txt`, rồi `cd assignments && python grade.py` để tự chấm.
 
 ---
 

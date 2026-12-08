@@ -1,0 +1,12 @@
+# Bài tập A2A & Agent Runtime
+#   pip install -r assignments/requirements.txt        (từ thư mục gốc repo, trong venv đã dùng cho 04)
+#
+# Đã chạy thử với: Python 3.13/3.14, a2a-sdk 1.4, langgraph 1.2, langgraph-checkpoint-sqlite 3.1,
+#                  SQLAlchemy 2.1, pytest 9
+
+a2a-sdk[http-server,sqlite]>=1.0,<2
+uvicorn>=0.34.0
+httpx>=0.27
+langgraph>=1.0
+langgraph-checkpoint-sqlite>=2.0
+pytest>=8
